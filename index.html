@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Jewellery</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdfdfd;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Wrapper */
+        .wrapper {
+            text-align: center;
+            background-color: black;
+            padding: 10px;
+            color: white;
+        }
+
+        .header-mn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-lft img {
+            width: 50px;
+        }
+
+        .header-rgt p {
+            margin: 5px 0;
+        }
+
+        .txt-lnk {
+            color: gold;
+        }
+
+        /* Menu */
+        .menu {
+            background-color: #333;
+        }
+
+        .menu ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .menu li {
+            margin: 0 20px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .menu a:hover {
+            color: #ffcc00;
+            text-shadow: 0px 0px 5px rgba(255, 204, 0, 0.7);
+        }
+
+        /* Slider */
+        .container {
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .swiper {
+            width: 80%;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Jewellery Section */
+        .header {
+            text-align: center;
+            background-color: #e3c3a5;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .jewelry-section {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .jewelry-section h2 {
+            color: #8b5c3c;
+            margin-bottom: 20px;
+        }
+
+        .jewelry-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .jewelry-item {
+            width: 250px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .jewelry-item img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .jewelry-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Quality Promise */
+        .quality-promise {
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 800px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .quality-promise h2 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .quality-promise strong {
+            color: #4CAF50;
+        }
+
+        .quality-promise .customer-promise {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #d32f2f;
+        }
+
+        /* Query Dashboard */
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px auto;
+            max-width: 1000px;
+        }
+        .query-dashboard {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full screen height */
+            background-color: #f8f4f0;
+        }
+
+        .query-form, .query-list {
+            flex: 1 1 45%;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .query-form h2, .query-list h2 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .query-list ul {
+            list-style: none;
+        }
+
+        .query-list li {
+            background: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        /* Follow Us */
+        .follow-us {
+            text-align: center;
+            background: #fff;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-links a {
+            padding: 10px 15px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .facebook { background: #3b5998; }
+        .twitter { background: #1DA1F2; }
+        .instagram { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+        .linkedin { background: #0077b5; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            background: #333;
+            color: white;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="wrapper">
+        <div class="header-mn">
+            <div class="header-lft">
+              <a href="https://shrisaijewels.com/"><img src="images/logo.png" alt="Sai Jewellery Logo"></a>
+            </div>
+            <div class="header-rgt">
+                <p>Email: <a href="mailto:Sai_venkata@gmail.com" class="txt-lnk">Sai_venkata@gmail.com</a></p>
+                <p>MobileNo: 9912388774 / 8761122451</p>
+            </div>
+        </div>   
+
+        <!-- MENU -->
+        <div class="menu">
+            <ul>
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">ABOUT US</a></li>
+                <li><a href="#">OUR JEWELLERY</a></li>
+                <li><a href="#">SCHEMES</a></li>
+                <li><a href="#">SERVICES</a></li>
+                <li><a href="#">CONTACT US</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- IMAGE SLIDER -->
+    <div class="container">
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="images/diamond1.jpg" alt="Diamond Jewellery"></div>
+                <div class="swiper-slide"><img src="images/chain1.jpg" alt="Gold Chain"></div>
+                <div class="swiper-slide"><img src="images/bangles.jpg" alt="Bangles"></div>
+                <div class="swiper-slide"><img src="images/ear rings.jpg" alt="Earrings"></div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </div>
+
+    <!-- JEWELLERY COLLECTION -->
+    <header class="header">
+        <h1>Exquisite Jewelry Collection</h1>
+        <p>Discover timeless designs crafted with elegance and precision.</p>
+    </header>
+
+    <section class="jewelry-section">
+        <h2>Our Featured Jewelry</h2>
+        <div class="jewelry-container">
+            <div class="jewelry-item">
+                <img src="images/golden chain.jpg" alt="Gold Necklace">
+                <h3>Gold Necklace</h3>
+                <p>A beautifully crafted 24K gold necklace that radiates luxury.</p>
+            </div>
+            <div class="jewelry-item">
+                <img src="images/dia ring.jpg" alt="Diamond Ring">
+                <h3>Diamond Ring</h3>
+                <p>An elegant diamond ring, perfect for special occasions.</p>
+            </div>
+            <div class="jewelry-item">
+                <img src="images/silver.jpg" alt="Silver Bracelet">
+                <h3>Silver Bracelet</h3>
+                <p>A chic silver bracelet, ideal for daily wear and gifting.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUALITY PROMISE -->
+    <section class="quality-promise">
+        <h2>Quality Promise</h2>
+        <p>At <strong>Shri Sai Jewellers, Lingampally</strong>.</p>
+        <p>All our Jewellery is <strong>91.6 (KDM), Hallmark certified</strong>.</p>
+        <p>Get an innovative piece of Jewellery at a reasonable price and the best quality, certified by hallmark, all under one roof.</p>
+        <p class="customer-promise">We make sure <strong>no customer is unsatisfied.</strong></p>
+    </section>
+
+    <!-- QUERY DASHBOARD -->
+    <header>
+        <h1>Query Dashboard</h1>
+    </header>
+    <main>
+        <section class="query-form">
+            <h2>Submit a Query</h2>
+            <form>
+                <label for="query-title">Query Title:</label>
+                <input type="text" id="query-title" placeholder="Enter your query title" required>
+
+                <label for="query-description">Query Description:</label>
+                <textarea id="query-description" rows="4" placeholder="Describe your query" required></textarea>
+
+                <button type="submit">Submit Query</button>
+            </form>
+        </section>
+
+        <section class="query-list">
+            <h2>Recent Queries</h2>
+            <ul>
+                <li>What are the latest trends in gold jewellery?</li>
+                <li>What is the difference between 18k and 24k gold?</li>
+                <li>Which metal is best for sensitive skin in jewellery?</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- FOLLOW US -->
+    <section class="follow-us">
+        <h2>Follow Us</h2>
+        <div class="social-links">
+            <a href="https://facebook.com" target="_blank" class="facebook">Facebook</a>
+            <a href="https://twitter.com" target="_blank" class="twitter">Twitter</a>
+            <a href="https://instagram.com" target="_blank" class="instagram">Instagram</a>
+            <a href="https://linkedin.com" target="_blank" class="linkedin">LinkedIn</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2003 - 2024 Jewelry Boutique. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper('.swiper', {
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            loop: true,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+    </script>
+
+</body>
+</html>
